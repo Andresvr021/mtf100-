@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="/mtf/MTF.png" type="imagen/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTF</title>
+    <style>
+        body {
+            margin: 0; /* quitar margen default */
+            font-family: Arial, sans-serif; /* letra común */
+            background-color: #121212; /* fondo oscuro */
+            color: #ffffff; /* letras blancas */
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; /* que ocupe toda la pantalla */
+        }
+
+        /* Header de la página */
+        .header {
+            display: flex; 
+            justify-content: space-between; /* logo izquierda, botones derecha */
+            align-items: center;
+            background-color: #1e1e1e;
+            padding: 10px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 32px; 
+            font-weight: bold;
+            text-shadow: 0 0 10px #00e5ff; /* efecto neón */
+            animation: blink 2s infinite;
+            cursor: pointer; /* parece que se puede clickear */
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .user-info {
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            font-size: 14px;
+            color: #00e5ff; /* color neón para usuario */
+            font-weight: bold;
+        }
+
+        .fondos-info {
+            background: #00e5ff20; /* fondo transparente neón */
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .header button {
+            background-color: #00e5ff; /* azul neón */
+            border: none;
+            color: #121212;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .header button:hover {
+            background-color: #00bcd4; 
+            transform: scale(1.1); /* efecto de agrandar */
+        }
+
+        /* Container principal */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 40px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .text-container {
+            max-width: 600px;
+        }
+
+        .text-container h2, .text-container p {
+            color: #ffffff;
+        }
+
+        .cta button {
+            background-color: #00e5ff; /* azul neón */
+            border: none;
+            color: #121212;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .cta button:hover {
+            background-color: #00bcd4; 
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1e1e1e;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .footer button {
+            background-color: #00e5ff;
+            border: none;
+            color: #121212;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .footer button:hover {
+            background-color: #00bcd4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con logo a la izquierda y usuario a la derecha -->
+    <div class="header">
+        <div class="logo" onclick="history.back()">MTF</div> <!-- logo regresa a página anterior -->
+        <div class="user-info">
+            <span class="fondos-info">Fondos: $1000</span> <!-- ejemplo de fondos -->
+            Usuario123 <!-- ejemplo de nombre de usuario -->
+            <button onclick="alert('Cerrando sesión')">Cerrar sesión</button> <!-- botón logout -->
+        </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <div class="text-container">
+            <h2>El Dinero sí Cae de los Árboles... Pero si no lo Riegas Bien se Seca y se lo Lleva el Viento</h2>
+            <p>
+                Estamos enfocados en administrar, completar y dirigir tus metas, objetivos y ahorros con el fin de tener el mejor monitoreo posible de nuestras finanzas.
+            </p>
+            <div class="cta">
+                <button>Conocer más</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <button>Contacto</button>
+        <button>Sobre Nosotros</button>
+        <button>Términos</button>
+        <button>Privacidad</button>
+    </div>
+</body>
+</html>

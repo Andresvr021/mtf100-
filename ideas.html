@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Definimos el idioma de la página -->
+<head>
+    <link rel="icon" href="/mtf/MTF.png" type="image/png"> <!-- Icono de la página -->
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive para móviles -->
+    <title>Ideas y Metas</title> <!-- Título de la pestaña -->
+    <style>
+        /* Estilos generales del body */
+        body {
+            background-color: black; /* Fondo negro */
+            color: white; /* Texto blanco */
+            font-family: Arial, sans-serif; /* Fuente */
+            margin: 0; /* Quitar margen por defecto */
+            padding: 0; /* Quitar padding por defecto */
+        }
+
+        /* Header del logo */
+        .logo-header {
+            display: flex; /* Usamos flex para alinear */
+            align-items: center; /* Centrar vertical */
+            gap: 15px; /* Separación entre elementos */
+            padding: 20px; /* Espacio interno */
+            background-color: #1e1e1e; /* Fondo del header */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5); /* Sombra para efecto */
+            cursor: pointer; /* Cursor al pasar el mouse */
+        }
+
+        /* Imagen del logo si existiera */
+        .logo-header img {
+            width: 60px; /* Ancho del logo */
+            height: 60px; /* Alto del logo */
+        }
+
+        /* Texto del logo */
+        .logo-header span {
+            font-size: 36px; /* Tamaño del texto */
+            font-weight: bold; /* Negrita */
+            color: #00e5ff; /* Azul brillante */
+            text-shadow: 0 0 10px #00e5ff; /* Sombra azul */
+            animation: blink 2s infinite; /* Animación de parpadeo */
+        }
+
+        /* Animación de parpadeo */
+        @keyframes blink {
+            0%, 100% { opacity: 1; } /* Opacidad completa al inicio y fin */
+            50% { opacity: 0.6; } /* Opacidad reducida a la mitad */
+        }
+
+        /* Contenedor principal de contenido */
+        .container {
+            max-width: 800px; /* Ancho máximo */
+            margin: 50px auto; /* Centrar horizontal y margen superior */
+            padding: 20px; /* Espacio interno */
+            background-color: #1a1a1a; /* Fondo gris oscuro */
+            border-radius: 10px; /* Bordes redondeados */
+            box-shadow: 0 0 10px rgba(0,0,0,0.5); /* Sombra suave */
+        }
+
+        /* Estilo de títulos */
+        h1, h2 {
+            color: #00e5ff; /* Azul brillante */
+        }
+
+        /* Estilo de párrafos */
+        p {
+            line-height: 1.6; /* Altura de línea para mejor lectura */
+        }
+
+        /* Listas */
+        ul, ol {
+            padding-left: 20px; /* Sangría */
+        }
+
+        /* Color de bullets y numeración */
+        ul li, ol li {
+            margin-bottom: 10px; /* Separación entre items */
+            color: #00e5ff; /* Azul para resaltar */
+        }
+
+        /* Hover en el logo para feedback visual */
+        .logo-header:hover {
+            transform: scale(1.05); /* Pequeño zoom */
+            transition: transform 0.2s; /* Transición suave */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logo que regresa a la página anterior -->
+    <div class="logo-header" onclick="history.back()">
+        <span>MTF</span> <!-- Nombre de la app -->
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="container" role="main">
+        <h1>¿Cómo funciona nuestro método de ideas y Metas?</h1> <!-- Título principal -->
+        <p>
+            Nuestro método de ideas y metas es una herramienta la cual nos permite llegar a objetivos planeados mediante planes financieros muy bien estructurados que te permiten guardar dinero de manera organizada para alcanzar objetivos específicos.
+        </p> <!-- Explicación -->
+        <p>Puedes establecer metas como:</p>
+        <ul>
+            <li>Ahorrar para unas vacaciones.</li> <!-- Ejemplo de meta -->
+            <li>Comprar un automóvil.</li> <!-- Ejemplo de meta -->
+            <li>Crear un fondo de emergencia.</li> <!-- Ejemplo de meta -->
+        </ul>
+
+        <h2>Pasos para utilizar un Fondo de Ahorro:</h2> <!-- Subtítulo -->
+        <ol>
+            <li><strong>Define tus metas:</strong> Establece objetivos claros y específicos.</li> <!-- Paso 1 -->
+            <li><strong>Establece un presupuesto:</strong> Decide cuánto dinero puedes ahorrar regularmente.</li> <!-- Paso 2 -->
+            <li><strong>Monitorea tu progreso:</strong> Revisa periódicamente cuánto has ahorrado y ajusta según sea necesario.</li> <!-- Paso 3 -->
+        </ol>
+
+        <p>
+            Con disciplina y constancia, un fondo de ahorro puede ayudarte a alcanzar tus metas financieras de manera eficiente.
+        </p> <!-- Conclusión -->
+    </div>
+
+    <!-- Fin del body -->
+</body>
+</html>

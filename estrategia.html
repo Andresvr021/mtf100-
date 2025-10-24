@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /> <!-- pongo la codificación de caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- diseño responsive -->
+  <title>Estrategia de Meta Financiera</title> <!-- título de la pestaña -->
+  <link rel="icon" href="/MTF/MTF.png" type="image/png" /> <!-- icono de la página -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- cargo la librería para los gráficos -->
+  <style>
+    body {
+      background-color: #000; /* fondo negro */
+      color: #00f0ff; /* texto azul neón */
+      font-family: Arial, sans-serif; /* letra básica */
+      margin: 0; /* quito margen default */
+      padding: 0; /* quito padding default */
+    }
+
+    .header {
+      display: flex; /* uso flex para alinear horizontal */
+      align-items: center; /* verticalmente centrado */
+      background-color: #001f26; /* fondo oscuro */
+      padding: 10px 20px; /* espacio adentro */
+    }
+
+    .logo {
+      font-size: 26px; /* tamaño del logo */
+      font-weight: bold; /* letra en negrita */
+      color: #00f0ff; /* azul neón */
+      cursor: pointer; /* se ve que se puede clickear */
+      text-decoration: none; /* quito subrayado */
+      transition: transform 0.3s ease; /* animación al pasar mouse */
+    }
+
+    .logo:hover {
+      transform: scale(1.1); /* agranda un poquito */
+      text-shadow: 0 0 10px #00f0ff; /* brilla al pasar el mouse */
+    }
+
+    .user-info {
+      margin-left: auto; /* empuja a la derecha */
+      display: flex; /* flex para ordenar */
+      align-items: center; /* centrado vertical */
+      gap: 10px; /* espacio entre elementos */
+    }
+
+    .user-info span {
+      background: #00f0ff20; /* fondo azul transparente */
+      color: #fff; /* letra blanca */
+      padding: 4px 8px; /* espacio dentro */
+      border-radius: 8px; /* esquinas redondas */
+    }
+
+    h1 {
+      text-align: center; /* centrado */
+      margin: 20px 0; /* margen arriba y abajo */
+      color: #00f0ff; /* azul neón */
+    }
+
+    .tabs {
+      display: flex; /* flex para botones */
+      justify-content: center; /* centrado horizontal */
+      gap: 10px; /* espacio entre botones */
+      margin-bottom: 20px; /* margen abajo */
+      flex-wrap: wrap; /* que se bajen si no caben */
+    }
+
+    .tab-button {
+      padding: 10px 20px; /* espacio dentro */
+      background-color: #003d4d; /* color oscuro */
+      border: none; /* sin borde */
+      color: white; /* letras blancas */
+      cursor: pointer; /* mano al pasar */
+      border-radius: 8px; /* bordes redondos */
+    }
+
+    .tab-button.active {
+      background-color: #00f0ff; /* azul neón si activo */
+      color: #000; /* letras negras si activo */
+    }
+
+    .form-section {
+      display: flex; /* flex para los inputs */
+      justify-content: center; /* centrado horizontal */
+      flex-wrap: wrap; /* que bajen si no caben */
+      gap: 10px; /* espacio entre inputs */
+      margin: 20px auto; /* margen arriba y abajo */
+      max-width: 700px; /* ancho máximo */
+    }
+
+    input, button {
+      padding: 10px; /* espacio dentro */
+      border: none; /* sin borde */
+      border-radius: 6px; /* bordes redondos */
+      font-size: 16px; /* tamaño de letra */
+    }
+
+    input {
+      width: 200px; /* ancho de input */
+      background-color: #001f26; /* fondo oscuro */
+      color: #00f0ff; /* letras azul neón */
+    }
+
+    .add-btn {
+      background-color: #00f0ff; /* azul neón */
+      color: #000; /* letras negras */
+      cursor: pointer; /* mano al pasar */
+    }
+
+    .entries {
+      max-width: 700px; /* ancho máximo de lista */
+      margin: 0 auto 30px auto; /* centrado y margen abajo */
+    }
+
+    .entry {
+      background-color: #001f26; /* fondo oscuro de entrada */
+      margin-top: 10px; /* espacio arriba */
+      padding: 10px; /* espacio dentro */
+      border-radius: 6px; /* bordes redondos */
+      word-wrap: break-word; /* quiebra palabras largas */
+    }
+
+    #grafico {
+      max-width: 800px; /* ancho máximo del gráfico */
+      margin: 40px auto; /* centrado y margen arriba/abajo */
+      background-color: #001f26; /* fondo oscuro */
+      padding: 20px; /* espacio dentro */
+      border-radius: 12px; /* bordes redondos */
+    }
+
+    @media screen and (max-width: 600px) {
+      input {
+        width: 100%; /* ancho completo en móviles */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a class="logo" onclick="window.history.back()">MTF</a> <!-- click en logo vuelve atrás -->
+    <div class="user-info">
+      <span>Fondos: $1000</span> <!-- ejemplo de fondos -->
+      Usuario123 <!-- ejemplo de usuario -->
+      <button onclick="alert('Cerrando sesión')">Cerrar sesión</button> <!-- botón de logout -->
+    </div>
+  </div>
+
+  <h1>Estrategia de Meta Financiera</h1> <!-- título de la sección -->
+
+  <div class="tabs">
+    <button class="tab-button active" onclick="changeTab('movimientos', event)">Movimientos</button> <!-- tab movimientos -->
+    <button class="tab-button" onclick="changeTab('inversiones', event)">Inversiones</button> <!-- tab inversiones -->
+    <button class="tab-button" onclick="changeTab('metas', event)">Metas</button> <!-- tab metas -->
+    <button class="tab-button" onclick="changeTab('ahorros', event)">Ahorros</button> <!-- tab ahorros -->
+    <button class="tab-button" onclick="changeTab('historial', event)">Historial MTF</button> <!-- tab historial -->
+  </div>
+
+  <div class="form-section" id="formulario">
+    <input type="text" id="descripcion" placeholder="Descripción completa" /> <!-- input descripción -->
+    <input type="text" id="monto" placeholder="Monto ($)" oninput="formatearMonto(this)" /> <!-- input monto -->
+    <button class="add-btn" onclick="agregarEntrada()">Agregar</button> <!-- agregar entrada -->
+  </div>
+
+  <div class="entries" id="lista"></div> <!-- lista de entradas -->
+  <div>
+    <canvas id="grafico" height="400"></canvas> <!-- gráfico -->
+  </div>
+
+  <script>
+    const datos = { movimientos: [], inversiones: [], metas: [], ahorros: [] }; // guardo todos los datos
+
+    let tipoActual = 'movimientos'; // inicio con movimientos
+    let grafico; // variable para el chart
+
+    function formatearMonto(input) {
+      let val = input.value.replace(/\./g, '').replace(',', '.'); // quito puntos y cambio coma a punto
+      if (!isNaN(val)) {
+        const num = parseFloat(val).toFixed(2); // fijo a 2 decimales
+        input.value = new Intl.NumberFormat('es-CO').format(num); // formateo como moneda colombiana
+      }
+    }
+
+    function limpiarFormato(valor) {
+      return parseFloat(valor.replace(/\./g, '').replace(',', '.')); // paso a número puro
+    }
+
+    function changeTab(tipo, e) {
+      tipoActual = tipo; // cambio el tipo de datos
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active')); // quito active de todos
+      e.target.classList.add('active'); // activo el botón que se clickeó
+      document.getElementById('formulario').style.display = tipo === 'historial' ? 'none' : 'flex'; // oculto formulario en historial
+      renderizar(); // vuelvo a dibujar todo
+    }
+
+    function agregarEntrada() {
+      const desc = document.getElementById('descripcion').value.trim(); // tomo descripción
+      const montoInput = document.getElementById('monto').value.trim(); // tomo monto
+      const monto = limpiarFormato(montoInput); // lo limpio a número
+
+      if (!desc || isNaN(monto)) return; // si está vacío no hago nada
+
+      datos[tipoActual].push({
+        descripcion: desc, // guardo descripción
+        monto: monto, // guardo monto
+        fecha: new Date().toLocaleString(), // guardo fecha
+        tipo: tipoActual // guardo tipo
+      });
+
+      document.getElementById('descripcion').value = ''; // limpio input
+      document.getElementById('monto').value = ''; // limpio input
+      renderizar(); // vuelvo a dibujar
+    }
+
+    function renderizar() {
+      const lista = document.getElementById('lista'); // div de lista
+      lista.innerHTML = ''; // limpio todo
+      const mostrar = tipoActual === 'historial'
+        ? [...datos.movimientos, ...datos.inversiones, ...datos.metas, ...datos.ahorros].sort((a, b) => new Date(a.fecha) - new Date(b.fecha)) // todos los datos ordenados
+        : datos[tipoActual]; // si no, solo del tipo actual
+
+      mostrar.forEach(entry => {
+        const div = document.createElement('div'); // creo div
+        div.className = 'entry'; // clase entry
+        div.innerHTML = `<strong>${entry.descripcion}</strong>: $${entry.monto.toLocaleString("es-CO", { minimumFractionDigits: 2 })}<br><small>${entry.fecha} — <em>${entry.tipo}</em></small>`; // contenido
+        lista.appendChild(div); // agrego al div principal
+      });
+
+      if (tipoActual !== 'historial') graficar(mostrar); // dibujo gráfico si no es historial
+    }
+
+    function graficar(data) {
+      const ctx = document.getElementById('grafico').getContext('2d'); // contexto canvas
+      if (grafico) grafico.destroy(); // destruyo gráfico previo
+
+      const labels = data.map(d => d.descripcion); // etiquetas
+      const valores = data.map(d => d.monto); // valores
+
+      grafico = new Chart(ctx, {
+        type: 'line', // tipo de gráfico
+        data: {
+          labels: labels, // etiquetas
+          datasets: [{
+            label: 'Monto ($)', // leyenda
+            data: valores, // valores
+            fill: false, // sin relleno
+            borderColor: '#00f0ff', // línea azul
+            tension: 0.3, // curva suave
+            pointBackgroundColor: '#00f0ff', // puntos azules
+            pointRadius: 5, // tamaño puntos
+            pointHoverRadius: 8 // tamaño al pasar mouse
+          }]
+        },
+        options: {
+          responsive: true, // responsive
+          plugins: {
+            legend: { labels: { color: '#00f0ff' } }, // leyenda azul
+            tooltip: { callbacks: { label: (context) => `$${context.raw.toLocaleString("es-CO", { minimumFractionDigits: 2 })}` } } // tooltip con formato
+          },
+          scales: {
+            x: { ticks: { color: '#00f0ff' }, grid: { color: '#003d4d' } }, // eje X azul
+            y: { ticks: { color: '#00f0ff', callback: value => `$${value.toLocaleString("es-CO")}` }, grid: { color: '#003d4d' } } // eje Y azul
+          },
+          animation: { duration: 1000, easing: 'easeOutCubic' } // animación suave
+        }
+      });
+    }
+
+    renderizar(); // llamo renderizar al inicio
+  </script>
+</body>
+</html>

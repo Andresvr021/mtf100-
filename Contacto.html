@@ -1,0 +1,214 @@
+<html>
+<head>
+    <link rel="icon" href="/mtf/MTF.png" type="imagen/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTF</title>
+    <style>
+        body {
+            margin: 0; /* quitar margen default */
+            font-family: Arial, sans-serif; /* letra común */
+            background-color: #121212; /* fondo oscuro */
+            color: #ffffff; /* letras blancas */
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex; 
+            justify-content: space-between; /* logo izquierda, usuario derecha */
+            align-items: center;
+            background-color: #1e1e1e;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        /* logo a la izquierda con efecto neón */
+        .logo {
+            font-size: 60px;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00e5ff;
+            animation: blink 2s infinite;
+            cursor: pointer; /* se puede clickear */
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* sección de botones del usuario/fondos/logout */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #00e5ff; /* neón */
+            font-weight: bold;
+        }
+
+        .fondos-info {
+            background: #00e5ff20; /* azul transparente */
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .header button {
+            background-color: #00e5ff; /* azul neón */
+            border: none;
+            color: #121212;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .header button:hover {
+            background-color: #00bcd4; 
+            transform: scale(1.1); /* efecto agrandar */
+        }
+
+        /* contenedor principal */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 40px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .section {
+            background-color: #001f26; /* azul oscuro */
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .section h2 {
+            border-bottom: 1px solid #00f0ff;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            color: #00f0ff;
+        }
+
+        .section p {
+            color: #ffffff;
+        }
+
+        /* botón conocer más */
+        .cta button {
+            background-color: #00e5ff;
+            border: none;
+            color: #121212;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .cta button:hover {
+            background-color: #00bcd4;
+            transform: scale(1.1);
+        }
+
+        /* transición círculo */
+        #transition-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            background-color: #00e5ff;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        #transition-overlay.animate {
+            animation: expandCircle 1s forwards;
+        }
+
+        @keyframes expandCircle {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            80% { transform: translate(-50%, -50%) scale(20); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(50); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- overlay de transición -->
+    <div id="transition-overlay"></div>
+
+    <!-- header -->
+    <div class="header">
+        <!-- logo a la izquierda -->
+        <div class="logo" onclick="history.back()">MTF</div> <!-- click para ir a página anterior -->
+
+        <!-- botones de usuario a la derecha -->
+        <div class="user-info">
+            <span class="fondos-info">Fondos: $1000</span> <!-- ejemplo fondos -->
+            Usuario123 <!-- ejemplo nombre -->
+            <button onclick="alert('Cerrando sesión')">Cerrar sesión</button> <!-- logout -->
+        </div>
+    </div>
+
+    <!-- contenido principal -->
+    <div class="container">
+        <div class="section">
+            <h2>Facebook</h2>
+            <p><strong>Tomar el control de tus finanzas</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>Instagram</h2>
+            <p><strong>Tomar el control de tus finanzas</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>X</h2>
+            <p><strong>Tomar el control de tus finanzas</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>TikTok</h2>
+            <p><strong>Tomar el control de tus finanzas</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>T</h2>
+            <p><strong>Tomar el control de tus finanzas</strong></p>
+        </div>
+
+        <div class="cta">
+            <button onclick="navigate('introduccion.html')">Conocer más</button>
+        </div>
+    </div>
+
+    <script>
+        // función para animación y navegar
+        function navigate(url) {
+            const overlay = document.getElementById('transition-overlay');
+            overlay.classList.add('animate'); // activar círculo
+            overlay.style.pointerEvents = 'auto';
+            setTimeout(() => {
+                window.location.href = url; // ir a otra página
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Definimos el idioma de la página -->
+<head>
+  <link rel="icon" href="/MTF/MTF.png" type="image/png"> <!-- Icono de la página -->
+  <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a dispositivos móviles -->
+  <title>Meta Financiera</title> <!-- Título en la pestaña del navegador -->
+  
+  <style>
+    /* Estilo general del body */
+    body {
+      margin: 0; /* Eliminamos margen por defecto */
+      font-family: Arial, sans-serif; /* Fuente principal */
+      background-color: #121212; /* Fondo oscuro */
+      color: #ffffff; /* Color de texto */
+      display: flex; /* Usamos flex para estructura vertical */
+      flex-direction: column; /* Direccionamos contenido vertical */
+      min-height: 100vh; /* Altura mínima igual al viewport */
+      background-image: url('background.jpg'); /* Imagen de fondo */
+      background-size: cover; /* Ajuste de imagen al contenedor */
+      background-position: center; /* Centrado de la imagen */
+      overflow-x: hidden; /* Evitamos scroll horizontal */
+    }
+
+    /* Header superior */
+    .header {
+      display: flex; /* Flex para alinear elementos */
+      justify-content: space-between; /* Separación entre logo y botones */
+      align-items: center; /* Centrado vertical */
+      background-color: #1e1e1e; /* Fondo del header */
+      padding: 20px; /* Espacio interno */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5); /* Sombra suave */
+    }
+
+    /* Logo principal */
+    .logo {
+      font-size: 60px; /* Tamaño grande */
+      font-weight: bold; /* Negrita */
+      text-shadow: 0 0 10px #00e5ff; /* Sombra azul */
+      animation: blink 2s infinite; /* Animación de parpadeo */
+      cursor: pointer; /* Cambia cursor al pasar */
+    }
+
+    /* Animación de parpadeo del logo */
+    @keyframes blink {
+      0%, 100% { opacity: 1; } /* Opacidad normal al inicio y fin */
+      50% { opacity: 0.5; } /* Opacidad reducida a la mitad */
+    }
+
+    /* Botones centrales */
+    .center-buttons {
+      display: flex; /* Flex para alinear botones */
+      gap: 10px; /* Espacio entre botones */
+      justify-content: center; /* Centrado horizontal */
+      flex: 1; /* Ocupa espacio disponible */
+      margin-left: 20px; /* Margen izquierdo */
+    }
+
+    /* Botones de la derecha (si se agregan en el futuro) */
+    .right-buttons {
+      display: flex; /* Flex para alinear botones */
+      gap: 10px; /* Espacio entre botones */
+    }
+
+    /* Estilos comunes de botones */
+    .header button, .herramienta button, .footer button {
+      background-color: #121212; /* Fondo oscuro */
+      color: #00e5ff; /* Texto azul */
+      border-radius: 10px; /* Bordes redondeados */
+      padding: 10px 15px; /* Espacio interno */
+      font-size: 14px; /* Tamaño de texto */
+      cursor: pointer; /* Cursor pointer */
+      transition: transform 0.2s, background-color 0.2s, color 0.2s; /* Transiciones suaves */
+    }
+
+    /* Hover de botones */
+    .header button:hover, .herramienta button:hover, .footer button:hover {
+      background-color: #00e5ff; /* Cambio de fondo al pasar mouse */
+      color: #121212; /* Texto oscuro al pasar mouse */
+      transform: scale(1.1); /* Zoom pequeño */
+    }
+
+    /* Nav principal */
+    nav {
+      background-color: #000000; /* Fondo negro */
+      padding: 60px 20px; /* Espaciado vertical y horizontal */
+      text-align: center; /* Texto centrado */
+      border-bottom: 2px solid #009e8e; /* Línea inferior */
+    }
+
+    nav h1 {
+      font-size: 48px; /* Tamaño de título */
+      color: #009e8e; /* Color verde-azulado */
+      margin: 0; /* Sin margen */
+    }
+
+    nav p {
+      font-size: 20px; /* Tamaño de subtítulo */
+      color: #66fff2; /* Color aqua claro */
+      margin-top: 10px; /* Espacio superior */
+    }
+
+    /* Contenido principal */
+    .contenido {
+      padding: 40px 20px; /* Espacio interno */
+      text-align: center; /* Texto centrado */
+    }
+
+    .contenido h2 {
+      color: #009e8e; /* Color verde-azulado */
+      font-size: 32px; /* Tamaño de subtítulo */
+      margin-bottom: 20px; /* Espacio inferior */
+    }
+
+    .contenido p {
+      color: #cccccc; /* Texto gris claro */
+      max-width: 800px; /* Máximo ancho del texto */
+      margin: 0 auto 20px; /* Centrado horizontal y margen inferior */
+      line-height: 1.6; /* Interlineado */
+    }
+
+    /* Botón destacado */
+    .boton-inicio {
+      background-color: #009e8e; /* Fondo verde-azulado */
+      color: #000000; /* Texto negro */
+      border: none; /* Sin borde */
+      padding: 12px 25px; /* Espaciado interno */
+      font-size: 16px; /* Tamaño de texto */
+      border-radius: 8px; /* Bordes redondeados */
+      cursor: pointer; /* Cursor pointer */
+      margin-top: 20px; /* Margen superior */
+      transition: background-color 0.3s ease; /* Transición suave */
+    }
+
+    .boton-inicio:hover {
+      background-color: #00776b; /* Fondo más oscuro al pasar mouse */
+    }
+  </style>
+</head>
+<body>
+  <div id="transition-overlay"></div> <!-- Div para posibles animaciones de transición -->
+
+  <!-- Header con logo clickeable -->
+  <div class="header">
+    <div class="logo" onclick="history.back()">MTF</div> <!-- Logo que regresa atrás -->
+    <div class="center-buttons">
+      <button onclick="navigate('ideas.html')">Ideas y Metas</button> <!-- Botón para ideas -->
+      <button onclick="navigate('recomendaciones.html')">Recomendaciones</button> <!-- Botón recomendaciones -->
+      <button onclick="navigate('estrategia.html')">Estrategia MTF</button> <!-- Botón estrategia -->
+    </div>
+  </div>
+
+  <!-- Navegación principal -->
+  <nav>
+    <h1>Meta Financiera</h1> <!-- Título principal -->
+    <p>Tu aliado digital para una vida financiera organizada</p> <!-- Subtítulo -->
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="contenido">
+    <h2>Transforma tus finanzas personales</h2> <!-- Subtítulo del contenido -->
+    <p><strong>Meta Financiera</strong> es una plataforma inteligente diseñada para ayudarte a administrar tus ingresos, gastos, deudas y metas financieras. Nuestro objetivo es brindarte las herramientas necesarias para tomar decisiones informadas y alcanzar tus objetivos económicos con confianza.</p>
+
+    <p>Con nuestra interfaz intuitiva, puedes visualizar reportes, establecer presupuestos mensuales, recibir alertas de gastos y seguir el progreso hacia tus metas de ahorro. Ya seas estudiante, trabajador independiente o empresario, Meta Financiera se adapta a tu estilo de vida y necesidades.</p>
+
+    <p>¡Empieza hoy y toma el control de tu futuro financiero!</p> <!-- Mensaje final motivador -->
+  </div>
+
+  <!-- Script para navegación -->
+  <script>
+    function navigate(url) { // Función para cambiar de página
+      window.location.href = url; // Redirige al URL indicado
+    }
+  </script>
+</body>
+</html>
